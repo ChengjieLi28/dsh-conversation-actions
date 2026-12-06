@@ -27,6 +27,15 @@
       },
       "versions": [
         {
+          "version": "0.2.1",
+          "publishTimestamp": 1796566019,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/ChengjieLi28/dsh-conversation-actions",
+            "commit": "ebf59adc7db3e6739995b088e99658a89c18b5b5"
+          }
+        },
+        {
           "version": "0.2.0",
           "publishTimestamp": 1796561331,
           "source": {
