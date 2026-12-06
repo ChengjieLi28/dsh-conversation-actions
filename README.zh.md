@@ -130,6 +130,17 @@ $env:DSH_DESKTOP_NODE_EXECUTABLE = $env:DSH_NODE_EXECUTABLE
 
 CI 在 Node 24 上运行语法检查与单元测试（[workflow](.github/workflows/ci.yml)）。
 
+### 发布
+
+更新 `package.json` 的 `version` 与 `CHANGELOG.md` 顶部，提交后推一个匹配的 tag：
+
+```sh
+git tag v0.2.1
+git push origin v0.2.1
+```
+
+[Release workflow](.github/workflows/release.yml) 会校验 tag 与 `package.json` 一致、运行测试、打包 `dsh-conversation-actions-<版本>.tgz`、生成 `SHA256SUMS.txt`，并把两个文件发布到 GitHub Release。全程不需要 npm 账号。
+
 ## 兼容性
 
 基于 DSH `0.2.2-rc.5` 开发与验证；未声明 `engines.dsh`，便于在相邻版本上试用。浏览器半侧依赖 Chat 现有的 DOM 锚点与公开客户端服务，升级风险见[限制](#限制)。

@@ -130,6 +130,17 @@ $env:DSH_DESKTOP_NODE_EXECUTABLE = $env:DSH_NODE_EXECUTABLE
 
 CI runs the syntax checks and unit tests on Node 24 ([workflow](.github/workflows/ci.yml)).
 
+### Releasing
+
+Update `version` in `package.json` and the top section of `CHANGELOG.md`, commit, then push a matching tag:
+
+```sh
+git tag v0.2.1
+git push origin v0.2.1
+```
+
+The [Release workflow](.github/workflows/release.yml) verifies that the tag matches `package.json`, runs the tests, packs `dsh-conversation-actions-<version>.tgz`, writes `SHA256SUMS.txt`, and publishes the GitHub Release with both files. No npm account is involved.
+
 ## Compatibility
 
 Built and verified against DSH `0.2.2-rc.5`; no `engines.dsh` constraint is declared so the bundle can be tried on nearby releases. The browser half depends on Chat's existing DOM anchors and public Client services; see [Limitations](#limitations) for the upgrade risk.
