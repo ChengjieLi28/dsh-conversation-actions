@@ -1,6 +1,6 @@
 {
   "name": "dsh-conversation-actions",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Message-level actions for a DeepSeek Harness conversation: right-click a message to branch a new Session from that exact point, and copy selected text.",
   "keywords": [
     "dsh-plugin",

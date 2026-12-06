@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.2.1 — 2026-12-06
+
+- Added a DSH plugin market index ([`index.json`](index.json), format 1) so the plugin can be discovered and installed from the **Plugins → Discover** tab after adding the index URL.
+- Added [`scripts/make-market-index.mjs`](scripts/make-market-index.mjs) to generate or update the index locally from `package.json`, the locale files, and a commit.
+- The Release workflow now adds each release's commit-pinned version to `index.json` on `main` and purges the jsDelivr cache after publishing the GitHub Release, so Discover lists a release shortly after it is published.
+- No plugin behavior change.
+
 ## 0.2.0 — 2026-12-06
 
 - Renamed the package from `dsh-session-branch` to `dsh-conversation-actions`, the plugin title from "Session branch" to "Conversation actions", and the internal row/menu-contribution ids accordingly. The plugin now presents itself as message-level conversation actions rather than another session-branch plugin.

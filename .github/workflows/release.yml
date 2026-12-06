@@ -63,6 +63,10 @@ jobs:
           dsh plugin --profile <profile> add github:ChengjieLi28/dsh-conversation-actions
           ```
 
+          **Through Discover**: add the plugin index source
+          `https://cdn.jsdelivr.net/gh/ChengjieLi28/dsh-conversation-actions/index.json`
+          in Plugins → Discover and install the listed version.
+
           See the [README](https://github.com/ChengjieLi28/dsh-conversation-actions#readme) for the two branch cuts, usage, and limitations.
           EOF
           sed -i "s/@@TGZ@@/dsh-conversation-actions-${VERSION}.tgz/" release-notes.md
@@ -75,3 +79,24 @@ jobs:
               --notes-file release-notes.md \
               "$tgz" SHA256SUMS.txt
           fi
+
+      - name: Refresh the plugin market index
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          git config --global user.name "github-actions[bot]"
+          git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git fetch --depth=1 origin main
+          git checkout -f -B main FETCH_HEAD
+          node scripts/make-market-index.mjs --version "$VERSION" --commit "$GITHUB_SHA" --timestamp "$(date +%s)"
+          if git diff --quiet -- index.json; then
+            echo "index.json already lists v${VERSION}"
+          else
+            git add index.json
+            git commit -m "market: list v${VERSION}"
+            git push origin main
+          fi
+          curl -fsS "https://purge.jsdelivr.net/gh/ChengjieLi28/dsh-conversation-actions@main/index.json" \
+            && echo "requested jsDelivr cache purge" \
+            || echo "jsDelivr purge request skipped (best effort)"

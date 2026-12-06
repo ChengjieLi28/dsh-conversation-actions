@@ -27,7 +27,22 @@ This is a message-level plugin: it operates on the conversation's own messages t
 
 ## Install
 
-The bundle installs from this Git repository, from a release tarball, or from a local directory. A local-directory install links the checkout into the profile, so **keep the checkout in place** — deleting or moving it disables the plugin. Git and tarball installs copy the package into the profile's package store; re-run the install command to update them.
+The bundle installs through a plugin index in Discover, from this Git repository, from a release tarball, or from a local directory. A local-directory install links the checkout into the profile, so **keep the checkout in place** — deleting or moving it disables the plugin. Git and tarball installs copy the package into the profile's package store; re-run the install command to update them.
+
+### Through Discover (plugin index)
+
+DSH's **Discover** tab browses plugin indexes. This project publishes one in the DSH plugin-index format, so it can be installed from the plugin pages:
+
+1. **Plugins** → **Experimental plugins** → switch on **Custom plugin indexes**.
+2. Open the **Discover** tab → **Add index source** and enter:
+
+   ```text
+   https://cdn.jsdelivr.net/gh/ChengjieLi28/dsh-conversation-actions/index.json
+   ```
+
+3. Search for **Conversation actions** and install the listed version. The confirmation shows the commit-pinned Git source the install uses.
+
+The index is a format-1 [plugin market index](index.json); every listed version points at a commit of this repository, so it needs neither an npm registry nor a build step.
 
 ### From GitHub
 
@@ -50,7 +65,7 @@ GUI: **Plugins** → **Add plugin** → enter the absolute path of the downloade
 CLI:
 
 ```powershell
-& 'D:\DSH\resources\runtime\cli\bin\dsh.cmd' plugin --profile desktop add 'C:\Users\you\Downloads\dsh-conversation-actions-0.2.0.tgz'
+& 'D:\DSH\resources\runtime\cli\bin\dsh.cmd' plugin --profile desktop add 'C:\Users\you\Downloads\dsh-conversation-actions-<version>.tgz'
 ```
 
 A release tarball URL also works as the install spec on the command line.
@@ -139,7 +154,7 @@ git tag v0.2.1
 git push origin v0.2.1
 ```
 
-The [Release workflow](.github/workflows/release.yml) verifies that the tag matches `package.json`, runs the tests, packs `dsh-conversation-actions-<version>.tgz`, writes `SHA256SUMS.txt`, and publishes the GitHub Release with both files. No npm account is involved.
+The [Release workflow](.github/workflows/release.yml) verifies that the tag matches `package.json`, runs the tests, packs `dsh-conversation-actions-<version>.tgz`, writes `SHA256SUMS.txt`, and publishes the GitHub Release with both files. It then adds the new commit-pinned version to [`index.json`](index.json) on `main` and purges the jsDelivr cache, so Discover lists the release shortly after publishing. No npm account is involved.
 
 ## Compatibility
 

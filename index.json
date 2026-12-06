@@ -1,0 +1,41 @@
+{
+  "format": 1,
+  "title": {
+    "en": "Chengjie Li's DSH plugins",
+    "zh": "Chengjie Li 的 DSH 插件"
+  },
+  "description": {
+    "en": "Message-level conversation actions for DeepSeek Harness: branch a new Session from any message, branch after a completed turn, and copy selected text.",
+    "zh": "DeepSeek Harness 的消息级对话操作：从任意消息切出新的会话分支、在轮次结束后分支、复制选中文本。"
+  },
+  "plugins": [
+    {
+      "name": "dsh-conversation-actions",
+      "title": {
+        "en": "Conversation actions",
+        "zh": "对话操作"
+      },
+      "description": {
+        "en": "Right-click a message in a DSH conversation to branch a new Session from that exact point; “Branch from this message” keeps history through that user message, “Branch after this turn” keeps the whole completed turn. Also copies selected text. The source Session stays unchanged.",
+        "zh": "在对话中右键消息，从该处切出新的会话分支继续对话；「从此消息分支」保留到该条用户消息为止的历史，「在此轮结束后分支」保留整轮。也可复制选中文本，源会话不受影响。"
+      },
+      "icon": "icon.svg",
+      "author": "Chengjie Li",
+      "homepage": "https://github.com/ChengjieLi28/dsh-conversation-actions#readme",
+      "repository": {
+        "url": "https://github.com/ChengjieLi28/dsh-conversation-actions"
+      },
+      "versions": [
+        {
+          "version": "0.2.0",
+          "publishTimestamp": 1796561331,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/ChengjieLi28/dsh-conversation-actions",
+            "commit": "b568e375c26d8ebca302ba73e2563af5cec859a9"
+          }
+        }
+      ]
+    }
+  ]
+}

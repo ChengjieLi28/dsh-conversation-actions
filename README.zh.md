@@ -27,7 +27,22 @@
 
 ## 安装
 
-插件可以 Git 仓库、Release tarball 或本地目录方式安装。本地目录安装会把检出目录链接进 profile，**请保留该目录**——删除或移动目录会让插件失效；Git 与 tarball 安装会把包复制进 profile 的包存储，重新执行安装命令即可更新。
+插件可以通过 Discover 插件索引、Git 仓库、Release tarball 或本地目录方式安装。本地目录安装会把检出目录链接进 profile，**请保留该目录**——删除或移动目录会让插件失效；Git 与 tarball 安装会把包复制进 profile 的包存储，重新执行安装命令即可更新。
+
+### 通过 Discover（插件索引）安装
+
+DSH 的 **Discover** 页签用于浏览插件索引。本项目发布了一个 DSH 插件索引（format 1），因此可以直接在插件页里发现并安装：
+
+1. **插件** → **实验性插件** → 打开 **自定义插件索引**；
+2. 打开 **Discover** 页签 → **添加索引源**，输入：
+
+   ```text
+   https://cdn.jsdelivr.net/gh/ChengjieLi28/dsh-conversation-actions/index.json
+   ```
+
+3. 搜索 **对话操作（Conversation actions）**，安装列出的版本；确认框会显示安装所用的 Git 仓库与固定 commit。
+
+索引文件是 format 1 的[插件市场索引](index.json)，每个版本都指向本仓库的某个 commit，安装不依赖 npm registry，也不需要构建。
 
 ### 从 GitHub 安装
 
@@ -50,7 +65,7 @@
 命令行：
 
 ```powershell
-& 'D:\DSH\resources\runtime\cli\bin\dsh.cmd' plugin --profile desktop add 'C:\Users\you\Downloads\dsh-conversation-actions-0.2.0.tgz'
+& 'D:\DSH\resources\runtime\cli\bin\dsh.cmd' plugin --profile desktop add 'C:\Users\you\Downloads\dsh-conversation-actions-<版本>.tgz'
 ```
 
 命令行也支持直接用 Release tarball 的 URL 作为安装参数。
@@ -139,7 +154,7 @@ git tag v0.2.1
 git push origin v0.2.1
 ```
 
-[Release workflow](.github/workflows/release.yml) 会校验 tag 与 `package.json` 一致、运行测试、打包 `dsh-conversation-actions-<版本>.tgz`、生成 `SHA256SUMS.txt`，并把两个文件发布到 GitHub Release。全程不需要 npm 账号。
+[Release workflow](.github/workflows/release.yml) 会校验 tag 与 `package.json` 一致、运行测试、打包 `dsh-conversation-actions-<版本>.tgz`、生成 `SHA256SUMS.txt`，并把两个文件发布到 GitHub Release；随后会把新版本（固定 commit）写入 `main` 分支的 [`index.json`](index.json)，并刷新 jsDelivr 缓存，因此 Discover 会在发布后不久列出该版本。全程不需要 npm 账号。
 
 ## 兼容性
 
