@@ -1,19 +1,19 @@
 <svg width="36" height="36" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
-  <!-- Session branch: a conversation history line (two nodes) forks into a new
-       speech bubble. Transparent, self-contained glyph in the DSH plugin
+  <!-- Conversation actions: a conversation history line (two nodes) forks into
+       a new speech bubble. Transparent, self-contained glyph in the DSH plugin
        palette; no tile, background, text or effects. Ink spans 21 units tall. -->
-  <path d="M12.1 10.2V25.8" stroke="url(#session-branch-line)" stroke-width="2.5" stroke-linecap="round" />
-  <circle cx="12.1" cy="10.2" r="2.8" fill="url(#session-branch-line)" />
-  <circle cx="12.1" cy="25.8" r="2.8" fill="url(#session-branch-line)" />
-  <path d="M12.1 18C16.8 18 17.8 15.2 17.8 12.8" stroke="url(#session-branch-line)" stroke-width="2.5" stroke-linecap="round" />
-  <rect x="17.8" y="8.6" width="8.4" height="7.4" rx="2.4" fill="url(#session-branch-bubble)" />
+  <path d="M12.1 10.2V25.8" stroke="url(#conversation-actions-line)" stroke-width="2.5" stroke-linecap="round" />
+  <circle cx="12.1" cy="10.2" r="2.8" fill="url(#conversation-actions-line)" />
+  <circle cx="12.1" cy="25.8" r="2.8" fill="url(#conversation-actions-line)" />
+  <path d="M12.1 18C16.8 18 17.8 15.2 17.8 12.8" stroke="url(#conversation-actions-line)" stroke-width="2.5" stroke-linecap="round" />
+  <rect x="17.8" y="8.6" width="8.4" height="7.4" rx="2.4" fill="url(#conversation-actions-bubble)" />
   <path d="M20.2 15.6L19.2 18.3L22.9 15.6Z" fill="#4550D6" />
   <defs>
-    <linearGradient id="session-branch-line" x1="12.1" y1="10.2" x2="12.1" y2="25.8" gradientUnits="userSpaceOnUse">
+    <linearGradient id="conversation-actions-line" x1="12.1" y1="10.2" x2="12.1" y2="25.8" gradientUnits="userSpaceOnUse">
       <stop stop-color="#7CB7FF" />
       <stop offset="1" stop-color="#4A65E8" />
     </linearGradient>
-    <linearGradient id="session-branch-bubble" x1="17.8" y1="8.6" x2="26.2" y2="16" gradientUnits="userSpaceOnUse">
+    <linearGradient id="conversation-actions-bubble" x1="17.8" y1="8.6" x2="26.2" y2="16" gradientUnits="userSpaceOnUse">
       <stop stop-color="#69B9FF" />
       <stop offset="1" stop-color="#324DE2" />
     </linearGradient>

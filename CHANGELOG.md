@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.2.0 — 2026-12-06
+
+- Renamed the package from `dsh-session-branch` to `dsh-conversation-actions`, the plugin title from "Session branch" to "Conversation actions", and the internal row/menu-contribution ids accordingly. The plugin now presents itself as message-level conversation actions rather than another session-branch plugin.
+- No behavior change: right-click message branching and copy-selected-text work exactly as in 0.1.0.
+- Existing installs of the 0.1.0 name must be removed and the new package installed; the rename changes the plugin identity in the profile.
+
 ## 0.1.0 — 2026-12-06
 
 - Initial release.

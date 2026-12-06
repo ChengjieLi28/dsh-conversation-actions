@@ -1,14 +1,16 @@
 {
-  "name": "dsh-session-branch",
-  "version": "0.1.0",
-  "description": "Right-click an eligible message in a DeepSeek Harness conversation to branch a new Session from that exact point of the Session history.",
+  "name": "dsh-conversation-actions",
+  "version": "0.2.0",
+  "description": "Message-level actions for a DeepSeek Harness conversation: right-click a message to branch a new Session from that exact point, and copy selected text.",
   "keywords": [
     "dsh-plugin",
     "dsh-bundle",
     "deepseek-harness",
     "dsh",
+    "conversation",
+    "message",
+    "actions",
     "branch",
-    "session",
     "fork",
     "context-menu"
   ],
@@ -16,11 +18,11 @@
   "author": "Chengjie Li",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/ChengjieLi28/dsh-session-branch.git"
+    "url": "git+https://github.com/ChengjieLi28/dsh-conversation-actions.git"
   },
-  "homepage": "https://github.com/ChengjieLi28/dsh-session-branch#readme",
+  "homepage": "https://github.com/ChengjieLi28/dsh-conversation-actions#readme",
   "bugs": {
-    "url": "https://github.com/ChengjieLi28/dsh-session-branch/issues"
+    "url": "https://github.com/ChengjieLi28/dsh-conversation-actions/issues"
   },
   "type": "module",
   "main": "index.js",

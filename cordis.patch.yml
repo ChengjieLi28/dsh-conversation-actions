@@ -1,6 +1,6 @@
-# dsh-session-branch bundle patch: one dual-face row (node half = the package
+# dsh-conversation-actions bundle patch: one dual-face row (node half = the package
 # default export, browser half = ./client through dsh.client). The row name must
 # match the package name so the browser module registry can resolve the entry.
 - insert:
-    - id: session-branch
-      name: 'dsh-session-branch'
+    - id: conversation-actions
+      name: 'dsh-conversation-actions'

@@ -1,7 +1,7 @@
 {
   "meta": {
-    "title": "Session branch",
-    "description": "Right-click a message in a Chat transcript to branch a new Session from that point and continue there; the source Session stays unchanged. “Branch from this message” keeps the history through that user message; “Branch after this turn” keeps the whole completed turn. On eligible message rows this menu replaces the browser’s native context menu and also offers “Copy selected text”; subagent conversations and unfinished turns cannot use the turn-end cut.",
+    "title": "Conversation actions",
+    "description": "Message-level actions for a DeepSeek Harness conversation. Right-click any message to branch a new Session from that exact point and continue there; the source Session stays unchanged. “Branch from this message” keeps the history through that user message; “Branch after this turn” keeps the whole completed turn. On eligible message rows this menu replaces the browser’s native context menu and also offers “Copy selected text”; subagent conversations and unfinished turns cannot use the turn-end cut.",
     "detail": "docs/DETAIL.md"
   }
 }

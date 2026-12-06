@@ -1,5 +1,5 @@
 /**
- * Node test for the browser half of the session-branch bundle.
+ * Node test for the browser half of the conversation-actions bundle.
  *
  * The client artifact is a classic script that registers a factory through
  * `window.__ModuleLoader__`; this harness loads it in the same realm with a
@@ -293,16 +293,16 @@ function openedTarget(harness) {
 test('registers the module id, services, locales, and menu contribution', () => {
   const harness = createHarness()
   const plugin = harness.loadPlugin()
-  assert.deepEqual(harness.recorded.entry.id, 'dsh-session-branch')
+  assert.deepEqual(harness.recorded.entry.id, 'dsh-conversation-actions')
   assert.deepEqual(plugin.inject, ['contextMenus', 'locale', 'remoteAccess', 'sessions', 'uiConversation', 'uiWorkspace'])
-  assert.equal(harness.recorded.namespace, 'sessionBranch')
+  assert.equal(harness.recorded.namespace, 'conversationActions')
   assert.deepEqual(harness.recorded.locales.sort(), ['en', 'zh'])
   assert.deepEqual(
     Object.keys(harness.recorded.dictionaries.zh).sort(),
     Object.keys(harness.recorded.dictionaries.en).sort(),
   )
   const contribution = harness.contribution()
-  assert.equal(contribution.id, 'session-branch')
+  assert.equal(contribution.id, 'conversation-actions')
   assert.equal(contribution.order, 100)
   assert.equal(typeof contribution.resolve, 'function')
 })

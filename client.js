@@ -1,5 +1,5 @@
 /**
- * Session branch — browser half.
+ * Conversation actions — browser half.
  *
  * Right-click a message in a Chat transcript to cut a new Session out of the
  * current one at that exact point of the durable Session log. The new Session is
@@ -17,10 +17,10 @@
  * The Host row of this bundle is empty; no runtime module is required.
  */
 window.__ModuleLoader__.load({
-  id: 'dsh-session-branch',
+  id: 'dsh-conversation-actions',
   factory() {
     /** Locale namespace owned by this plugin. */
-    const NS = 'sessionBranch'
+    const NS = 'conversationActions'
 
     /** Chinese copy; one of the two baseline locales the locale service requires. */
     const zh = {
@@ -324,11 +324,11 @@ window.__ModuleLoader__.load({
      * @param ctx - Client plugin context.
      */
     function apply(ctx) {
-      ctx.effect(() => ctx.locale.register(NS, { zh, en }), 'session-branch: dictionaries')
+      ctx.effect(() => ctx.locale.register(NS, { zh, en }), 'conversation-actions: dictionaries')
       const t = ctx.locale.bind(NS)
 
       ctx.effect(() => ctx.contextMenus.register({
-        id: 'session-branch',
+        id: 'conversation-actions',
         target: TARGET_KIND,
         order: 100,
         resolve(value, signal) {
@@ -349,7 +349,7 @@ window.__ModuleLoader__.load({
           }
           return actions
         },
-      }), 'session-branch: context menu')
+      }), 'conversation-actions: context menu')
 
       /**
        * Claim a right-click inside a Chat transcript.
@@ -385,7 +385,7 @@ window.__ModuleLoader__.load({
       ctx.effect(() => {
         document.addEventListener('contextmenu', onContextMenu)
         return () => { document.removeEventListener('contextmenu', onContextMenu) }
-      }, 'session-branch: transcript gesture')
+      }, 'conversation-actions: transcript gesture')
     }
 
     return {

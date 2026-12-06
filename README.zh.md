@@ -1,11 +1,13 @@
-# 会话分支（Session branch）
+# 对话操作（Conversation actions）
 
 [English](README.md)
 
-[![CI](https://github.com/ChengjieLi28/dsh-session-branch/actions/workflows/ci.yml/badge.svg)](https://github.com/ChengjieLi28/dsh-session-branch/actions/workflows/ci.yml)
+[![CI](https://github.com/ChengjieLi28/dsh-conversation-actions/actions/workflows/ci.yml/badge.svg)](https://github.com/ChengjieLi28/dsh-conversation-actions/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
-在 DeepSeek Harness 对话里**右键任意消息**，从该处切出一个新的会话分支继续对话——Codex 式的「创建聊天分支」，以 DSH 客户端插件实现。源会话不受影响。
+在 DeepSeek Harness 对话里直接对消息进行操作。右键任意消息，从该处切出一个新的会话分支继续对话——Codex 式的「创建聊天分支」，以 DSH 客户端插件实现，源会话不受影响。
+
+这是一个**消息级**插件：通过右键菜单操作对话本身的消息，不管理会话树、不改写侧栏布局；每个分支都是 DSH 的普通独立会话。
 
 ![右键消息，从该处切出新的会话分支](docs/preview.svg)
 
@@ -28,31 +30,35 @@
 
 ### 从 GitHub 安装
 
-图形界面：**插件** → **添加插件** → 安装第三方插件 → 输入 `github:ChengjieLi28/dsh-session-branch`。
+图形界面：**插件** → **添加插件** → 安装第三方插件 → 输入 `github:ChengjieLi28/dsh-conversation-actions`。
 
 或在终端执行（先完全退出 DSH Desktop）：
 
 ```powershell
-& 'D:\DSH\resources\runtime\cli\bin\dsh.cmd' plugin --profile desktop add github:ChengjieLi28/dsh-session-branch
+& 'D:\DSH\resources\runtime\cli\bin\dsh.cmd' plugin --profile desktop add github:ChengjieLi28/dsh-conversation-actions
 ```
 
-可用 `github:ChengjieLi28/dsh-session-branch#<完整 commit sha>` 固定版本。
+可用 `github:ChengjieLi28/dsh-conversation-actions#<完整 commit sha>` 固定版本。
 
 ### 从本地目录安装
 
-图形界面：**插件** → **添加插件** → 输入绝对路径（例如 `D:\workspace\dsh-session-branch`）。
+图形界面：**插件** → **添加插件** → 输入绝对路径（例如 `D:\workspace\dsh-conversation-actions`）。
 
 命令行：
 
 ```powershell
-& 'D:\DSH\resources\runtime\cli\bin\dsh.cmd' plugin --profile desktop add 'D:\workspace\dsh-session-branch'
+& 'D:\DSH\resources\runtime\cli\bin\dsh.cmd' plugin --profile desktop add 'D:\workspace\dsh-conversation-actions'
 ```
 
-卸载：`plugin ... remove dsh-session-branch`。
+卸载：`plugin ... remove dsh-conversation-actions`。
+
+### 从 0.1.0 升级
+
+0.1.0 在本仓库里以 `dsh-session-branch` 为包名发布。改名会改变 profile 中的插件身份：先移除旧包（`plugin ... remove dsh-session-branch`），再按上面的方式安装 `dsh-conversation-actions`。
 
 ### npm
 
-未发布。npm 上无 scope 的 `dsh-session-branch` 名称已被其他包占用，因此不提供 registry 安装方式；请从 GitHub 或本地目录安装。今后若发布到 npm，会使用另一个包名。
+尚未发布。`dsh-conversation-actions` 这个包名目前可用；现阶段从 GitHub 或本地目录安装即可。
 
 ## 使用
 

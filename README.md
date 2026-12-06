@@ -1,11 +1,13 @@
-# Session branch
+# Conversation actions
 
 [中文](README.zh.md)
 
-[![CI](https://github.com/ChengjieLi28/dsh-session-branch/actions/workflows/ci.yml/badge.svg)](https://github.com/ChengjieLi28/dsh-session-branch/actions/workflows/ci.yml)
+[![CI](https://github.com/ChengjieLi28/dsh-conversation-actions/actions/workflows/ci.yml/badge.svg)](https://github.com/ChengjieLi28/dsh-conversation-actions/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
-Right-click a message in a DeepSeek Harness conversation to branch a new Session from that exact point and continue there — the Codex-style "create chat branch", built as a DSH client plugin. The source Session is left untouched.
+Message-level actions for a DeepSeek Harness conversation. Right-click a message to branch a new Session from that exact point and continue there — the Codex-style "create chat branch", built as a DSH client plugin. The source Session is left untouched.
+
+This is a message-level plugin: it operates on the conversation's own messages through a right-click context menu. It does not manage a session tree or rewrite the sidebar; each branch is an ordinary independent DSH Session.
 
 ![Right-click a message to branch a new Session from that point](docs/preview.svg)
 
@@ -28,31 +30,35 @@ The bundle installs from a local directory or directly from this Git repository.
 
 ### From GitHub
 
-In the GUI: **Plugins** → **Add plugin** → install a third-party plugin → enter `github:ChengjieLi28/dsh-session-branch`.
+In the GUI: **Plugins** → **Add plugin** → install a third-party plugin → enter `github:ChengjieLi28/dsh-conversation-actions`.
 
 Or from a terminal (quit DSH Desktop first):
 
 ```powershell
-& 'D:\DSH\resources\runtime\cli\bin\dsh.cmd' plugin --profile desktop add github:ChengjieLi28/dsh-session-branch
+& 'D:\DSH\resources\runtime\cli\bin\dsh.cmd' plugin --profile desktop add github:ChengjieLi28/dsh-conversation-actions
 ```
 
-Pin a commit for reproducibility with `github:ChengjieLi28/dsh-session-branch#<full-sha>`.
+Pin a commit for reproducibility with `github:ChengjieLi28/dsh-conversation-actions#<full-sha>`.
 
 ### From a local checkout
 
-GUI: **Plugins** → **Add plugin** → enter the absolute directory path (for example `D:\workspace\dsh-session-branch`).
+GUI: **Plugins** → **Add plugin** → enter the absolute directory path (for example `D:\workspace\dsh-conversation-actions`).
 
 CLI:
 
 ```powershell
-& 'D:\DSH\resources\runtime\cli\bin\dsh.cmd' plugin --profile desktop add 'D:\workspace\dsh-session-branch'
+& 'D:\DSH\resources\runtime\cli\bin\dsh.cmd' plugin --profile desktop add 'D:\workspace\dsh-conversation-actions'
 ```
 
-Remove with the matching `plugin ... remove dsh-session-branch`.
+Remove with the matching `plugin ... remove dsh-conversation-actions`.
+
+### Upgrading from 0.1.0
+
+Version 0.1.0 was published to this repository under the name `dsh-session-branch`. The rename changes the plugin identity in the profile: remove the old package first (`plugin ... remove dsh-session-branch`), then install `dsh-conversation-actions` as above.
 
 ### npm
 
-Not published. The unscoped npm name `dsh-session-branch` is owned by an unrelated package, so a registry install is deliberately not offered. Install from GitHub or from a local directory instead; publishing later would use a different package name.
+Not published yet. The package name `dsh-conversation-actions` is available; installing from GitHub or a local directory is fully supported today.
 
 ## Usage
 
