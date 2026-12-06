@@ -3,6 +3,7 @@
 [中文](README.zh.md)
 
 [![CI](https://github.com/ChengjieLi28/dsh-conversation-actions/actions/workflows/ci.yml/badge.svg)](https://github.com/ChengjieLi28/dsh-conversation-actions/actions/workflows/ci.yml)
+[![Release](https://img.shields.io/github/v/release/ChengjieLi28/dsh-conversation-actions)](https://github.com/ChengjieLi28/dsh-conversation-actions/releases)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
 Message-level actions for a DeepSeek Harness conversation. Right-click a message to branch a new Session from that exact point and continue there — the Codex-style "create chat branch", built as a DSH client plugin. The source Session is left untouched.
@@ -26,7 +27,7 @@ This is a message-level plugin: it operates on the conversation's own messages t
 
 ## Install
 
-The bundle installs from a local directory or directly from this Git repository. A local-directory install links the checkout into the profile, so **keep the checkout in place** — deleting or moving it disables the plugin. A Git install copies the package into the profile's package store; re-run the install command to update it.
+The bundle installs from this Git repository, from a release tarball, or from a local directory. A local-directory install links the checkout into the profile, so **keep the checkout in place** — deleting or moving it disables the plugin. Git and tarball installs copy the package into the profile's package store; re-run the install command to update them.
 
 ### From GitHub
 
@@ -39,6 +40,20 @@ Or from a terminal (quit DSH Desktop first):
 ```
 
 Pin a commit for reproducibility with `github:ChengjieLi28/dsh-conversation-actions#<full-sha>`.
+
+### From a release tarball
+
+Download `dsh-conversation-actions-<version>.tgz` and `SHA256SUMS.txt` from [Releases](https://github.com/ChengjieLi28/dsh-conversation-actions/releases), verify the checksum if you like, then install the file:
+
+GUI: **Plugins** → **Add plugin** → enter the absolute path of the downloaded `.tgz` file.
+
+CLI:
+
+```powershell
+& 'D:\DSH\resources\runtime\cli\bin\dsh.cmd' plugin --profile desktop add 'C:\Users\you\Downloads\dsh-conversation-actions-0.2.0.tgz'
+```
+
+A release tarball URL also works as the install spec on the command line.
 
 ### From a local checkout
 
@@ -54,11 +69,11 @@ Remove with the matching `plugin ... remove dsh-conversation-actions`.
 
 ### Upgrading from 0.1.0
 
-Version 0.1.0 was published to this repository under the name `dsh-session-branch`. The rename changes the plugin identity in the profile: remove the old package first (`plugin ... remove dsh-session-branch`), then install `dsh-conversation-actions` as above.
+Version 0.1.0 was distributed from this repository under the name `dsh-session-branch`. The rename changes the plugin identity in the profile: remove the old package first (`plugin ... remove dsh-session-branch`), then install `dsh-conversation-actions` as above.
 
 ### npm
 
-Not published yet. The package name `dsh-conversation-actions` is available; installing from GitHub or a local directory is fully supported today.
+Not published. npm registration is not required for this plugin: use the Git repository or a release tarball. The npm name `dsh-conversation-actions` is currently unclaimed if the project is ever published there.
 
 ## Usage
 

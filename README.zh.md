@@ -3,6 +3,7 @@
 [English](README.md)
 
 [![CI](https://github.com/ChengjieLi28/dsh-conversation-actions/actions/workflows/ci.yml/badge.svg)](https://github.com/ChengjieLi28/dsh-conversation-actions/actions/workflows/ci.yml)
+[![Release](https://img.shields.io/github/v/release/ChengjieLi28/dsh-conversation-actions)](https://github.com/ChengjieLi28/dsh-conversation-actions/releases)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
 在 DeepSeek Harness 对话里直接对消息进行操作。右键任意消息，从该处切出一个新的会话分支继续对话——Codex 式的「创建聊天分支」，以 DSH 客户端插件实现，源会话不受影响。
@@ -26,7 +27,7 @@
 
 ## 安装
 
-插件可以本地目录或 Git 仓库方式安装。本地目录安装会把检出目录链接进 profile，**请保留该目录**——删除或移动目录会让插件失效；Git 安装会把包复制进 profile 的包存储，重新执行安装命令即可更新。
+插件可以 Git 仓库、Release tarball 或本地目录方式安装。本地目录安装会把检出目录链接进 profile，**请保留该目录**——删除或移动目录会让插件失效；Git 与 tarball 安装会把包复制进 profile 的包存储，重新执行安装命令即可更新。
 
 ### 从 GitHub 安装
 
@@ -39,6 +40,20 @@
 ```
 
 可用 `github:ChengjieLi28/dsh-conversation-actions#<完整 commit sha>` 固定版本。
+
+### 从 Release tarball 安装
+
+从 [Releases](https://github.com/ChengjieLi28/dsh-conversation-actions/releases) 下载 `dsh-conversation-actions-<版本>.tgz` 和 `SHA256SUMS.txt`（可自行校验），然后安装该文件：
+
+图形界面：**插件** → **添加插件** → 输入下载得到的 `.tgz` 文件绝对路径。
+
+命令行：
+
+```powershell
+& 'D:\DSH\resources\runtime\cli\bin\dsh.cmd' plugin --profile desktop add 'C:\Users\you\Downloads\dsh-conversation-actions-0.2.0.tgz'
+```
+
+命令行也支持直接用 Release tarball 的 URL 作为安装参数。
 
 ### 从本地目录安装
 
@@ -54,11 +69,11 @@
 
 ### 从 0.1.0 升级
 
-0.1.0 在本仓库里以 `dsh-session-branch` 为包名发布。改名会改变 profile 中的插件身份：先移除旧包（`plugin ... remove dsh-session-branch`），再按上面的方式安装 `dsh-conversation-actions`。
+0.1.0 在本仓库里以 `dsh-session-branch` 为包名分发。改名会改变 profile 中的插件身份：先移除旧包（`plugin ... remove dsh-session-branch`），再按上面的方式安装 `dsh-conversation-actions`。
 
 ### npm
 
-尚未发布。`dsh-conversation-actions` 这个包名目前可用；现阶段从 GitHub 或本地目录安装即可。
+未发布。本插件不依赖 npm 账号：用 Git 仓库或 Release tarball 安装即可。`dsh-conversation-actions` 这个包名目前未被占用，如果以后要发布到 npm 可以直接使用。
 
 ## 使用
 

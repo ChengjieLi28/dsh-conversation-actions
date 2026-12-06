@@ -5,3 +5,4 @@ Thumbs.db
 .pnpm-debug.log*
 .env
 .env.*
+*.tgz
