@@ -37,7 +37,7 @@ DSH's **Discover** tab browses plugin indexes. This project publishes one in the
 2. Open the **Discover** tab → **Add index source** and enter:
 
    ```text
-   https://cdn.jsdelivr.net/gh/ChengjieLi28/dsh-conversation-actions/index.json
+   https://cdn.jsdelivr.net/gh/ChengjieLi28/dsh-conversation-actions@main/index.json
    ```
 
 3. Search for **Conversation actions** and install the listed version. The confirmation shows the commit-pinned Git source the install uses.

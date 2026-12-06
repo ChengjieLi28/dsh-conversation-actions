@@ -37,7 +37,7 @@ DSH 的 **Discover** 页签用于浏览插件索引。本项目发布了一个 D
 2. 打开 **Discover** 页签 → **添加索引源**，输入：
 
    ```text
-   https://cdn.jsdelivr.net/gh/ChengjieLi28/dsh-conversation-actions/index.json
+   https://cdn.jsdelivr.net/gh/ChengjieLi28/dsh-conversation-actions@main/index.json
    ```
 
 3. 搜索 **对话操作（Conversation actions）**，安装列出的版本；确认框会显示安装所用的 Git 仓库与固定 commit。
