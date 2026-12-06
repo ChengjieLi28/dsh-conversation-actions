@@ -24,7 +24,7 @@ Right-click a message in a DeepSeek Harness conversation to branch a new Session
 
 ## Install
 
-The bundle installs as a local directory or directly from this Git repository; both are linked into the profile, so **keep the checkout in place** — deleting or moving it disables the plugin.
+The bundle installs from a local directory or directly from this Git repository. A local-directory install links the checkout into the profile, so **keep the checkout in place** — deleting or moving it disables the plugin. A Git install copies the package into the profile's package store; re-run the install command to update it.
 
 ### From GitHub
 
