@@ -1,0 +1,60 @@
+{
+  "name": "dsh-session-branch",
+  "version": "0.1.0",
+  "description": "Right-click an eligible message in a DeepSeek Harness conversation to branch a new Session from that exact point of the Session history.",
+  "keywords": [
+    "dsh-plugin",
+    "dsh-bundle",
+    "deepseek-harness",
+    "dsh",
+    "branch",
+    "session",
+    "fork",
+    "context-menu"
+  ],
+  "license": "MIT",
+  "author": "Chengjie Li",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ChengjieLi28/dsh-session-branch.git"
+  },
+  "homepage": "https://github.com/ChengjieLi28/dsh-session-branch#readme",
+  "bugs": {
+    "url": "https://github.com/ChengjieLi28/dsh-session-branch/issues"
+  },
+  "type": "module",
+  "main": "index.js",
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "cordis.patch.yml",
+    "locale",
+    "docs",
+    "icon.svg",
+    "README.md",
+    "README.zh.md",
+    "LICENSE",
+    "CHANGELOG.md",
+    "scripts"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-api-session-controller",
+        "@deepseek-ai/dsh-client-ui-context-menu"
+      ]
+    }
+  }
+}

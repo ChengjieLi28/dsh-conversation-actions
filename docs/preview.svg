@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="300" viewBox="0 0 640 300">
+  <rect width="640" height="300" rx="20" fill="#f4f6fb" />
+
+  <!-- Source conversation -->
+  <rect x="36" y="32" width="308" height="236" rx="16" fill="#ffffff" stroke="#dfe5f0" stroke-width="2" />
+
+  <!-- Earlier turn -->
+  <rect x="160" y="50" width="160" height="28" rx="13" fill="#dfe9fb" />
+  <rect x="64" y="92" width="240" height="8" rx="4" fill="#d7dee9" />
+  <rect x="64" y="108" width="200" height="8" rx="4" fill="#e3e8f0" />
+  <rect x="64" y="132" width="216" height="8" rx="4" fill="#e3e8f0" />
+
+  <!-- Right-clicked user message: the branch point -->
+  <rect x="112" y="196" width="196" height="44" rx="16" fill="#e7efff" stroke="#4A65E8" stroke-width="3" />
+  <rect x="136" y="214" width="136" height="9" rx="4.5" fill="#a9b8f0" />
+
+  <!-- Context menu opened at the clicked message -->
+  <rect x="188" y="90" width="168" height="94" rx="12" fill="#ffffff" stroke="#cfd7e8" stroke-width="2" />
+  <rect x="200" y="102" width="144" height="20" rx="6" fill="#eef2fb" />
+  <rect x="214" y="109" width="86" height="6" rx="3" fill="#b9c3d8" />
+  <rect x="200" y="128" width="144" height="24" rx="6" fill="#4A65E8" />
+  <rect x="214" y="137" width="112" height="6" rx="3" fill="#ffffff" />
+  <rect x="200" y="158" width="144" height="20" rx="6" fill="#eef2fb" />
+  <rect x="214" y="165" width="70" height="6" rx="3" fill="#b9c3d8" />
+
+  <!-- The branch leaves the chosen action toward the new conversation -->
+  <path d="M358 140C396 140 404 146 430 146" stroke="#4A65E8" stroke-width="3" fill="none" stroke-linecap="round" />
+  <path d="M428 139L444 146L428 153" stroke="#4A65E8" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+
+  <!-- New conversation -->
+  <rect x="444" y="76" width="160" height="168" rx="16" fill="#ffffff" stroke="#dfe5f0" stroke-width="2" />
+  <circle cx="444" cy="76" r="14" fill="#4A65E8" />
+  <path d="M444 69V83M437 76H451" stroke="#ffffff" stroke-width="3" stroke-linecap="round" />
+  <rect x="466" y="102" width="112" height="8" rx="4" fill="#d7dee9" />
+  <rect x="466" y="118" width="86" height="8" rx="4" fill="#e3e8f0" />
+  <rect x="466" y="148" width="118" height="34" rx="12" fill="#eef2fb" />
+  <rect x="482" y="161" width="86" height="9" rx="4.5" fill="#a9b8f0" />
+  <rect x="466" y="196" width="8" height="8" rx="2" fill="#4A65E8" />
+</svg>

@@ -1,0 +1,118 @@
+# 会话分支（Session branch）
+
+[English](README.md)
+
+[![CI](https://github.com/ChengjieLi28/dsh-session-branch/actions/workflows/ci.yml/badge.svg)](https://github.com/ChengjieLi28/dsh-session-branch/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+
+在 DeepSeek Harness 对话里**右键任意消息**，从该处切出一个新的会话分支继续对话——Codex 式的「创建聊天分支」，以 DSH 客户端插件实现。源会话不受影响。
+
+![右键消息，从该处切出新的会话分支](docs/preview.svg)
+
+## 功能
+
+- **从此消息分支（不含它的回答）**：右键你自己发的一条用户消息。新会话保留到这条消息为止的历史（含这条消息，不含它的助手回答），之后你可以在新会话里继续输入新消息。
+- **在此轮结束后分支（含整轮回答）**：右键某轮对话里的任意消息（助手回复、工具卡片、轮次末尾）。新会话保留整轮对话（含助手的完整回答）。效果与 DSH 轮次末尾内置的「在新对话中分支」按钮相同。
+- 分支是一个独立的普通会话：精确继承持久事件前缀（历史）、工作目录、工作区与智能体预设；标题自动递增（`标题 (1)`、`标题 (2)`……）；创建后立即打开。源会话照常保留/继续运行。
+- 文本操作：选中文字后右键，菜单还会提供「复制选中的文本」，成功/失败都有提示。
+- 安全默认：只有已完成轮次提供轮次末尾剪切；子智能体会话不可分支；菜单遵循当前用户的分支权限；带自己菜单的控件（链接、按钮、输入框、图片）保持原有行为。
+
+## 要求
+
+- 带标准组合的 DSH Desktop 或 Web（Chat、上下文菜单、Session Controller、Workspace）。开发与验证基于 DSH `0.2.2-rc.5`。
+- 无需构建、无运行时依赖：浏览器半侧是普通 classic script，Host 半侧是空 `apply()`。
+
+## 安装
+
+插件以本地目录或 Git 仓库方式安装，会被链接进 profile，**请保留检出目录**——删除或移动目录会让插件失效。
+
+### 从 GitHub 安装
+
+图形界面：**插件** → **添加插件** → 安装第三方插件 → 输入 `github:ChengjieLi28/dsh-session-branch`。
+
+或在终端执行（先完全退出 DSH Desktop）：
+
+```powershell
+& 'D:\DSH\resources\runtime\cli\bin\dsh.cmd' plugin --profile desktop add github:ChengjieLi28/dsh-session-branch
+```
+
+可用 `github:ChengjieLi28/dsh-session-branch#<完整 commit sha>` 固定版本。
+
+### 从本地目录安装
+
+图形界面：**插件** → **添加插件** → 输入绝对路径（例如 `D:\workspace\dsh-session-branch`）。
+
+命令行：
+
+```powershell
+& 'D:\DSH\resources\runtime\cli\bin\dsh.cmd' plugin --profile desktop add 'D:\workspace\dsh-session-branch'
+```
+
+卸载：`plugin ... remove dsh-session-branch`。
+
+### npm
+
+未发布。npm 上无 scope 的 `dsh-session-branch` 名称已被其他包占用，因此不提供 registry 安装方式；请从 GitHub 或本地目录安装。今后若发布到 npm，会使用另一个包名。
+
+## 使用
+
+1. 在对话历史中找到要分叉的位置。
+2. 右键该消息：
+   - 你自己的提示词 → 「从此消息分支（不含它的回答）」或「在此轮结束后分支（含整轮回答）」；
+   - 助手回复 / 工具卡片 / 轮次末尾 → 「在此轮结束后分支（含整轮回答）」。
+3. 新会话自动打开，在其中继续提问即可；原对话保留在侧栏，不受影响。
+
+| 菜单项 | 剪切点 | 分支保留的内容 |
+| --- | --- | --- |
+| 从此消息分支（不含它的回答） | 被点击的 `user/message` 事件（含） | 到该消息为止的历史；丢弃它的助手回答 |
+| 在此轮结束后分支（含整轮回答） | 所属的 `turn/end` 事件（含） | 整轮已完成的对话 |
+
+说明：
+
+- 正在生成的轮次只能从其中的用户消息分支；其轮次末尾分支会显示为不可用并说明原因。
+- 分支与源会话是两个独立会话：DSH 不记录父链接（与当前 DSH 普通 fork 一致），唯一可见关系是递增后的标题。
+- 从用户消息分支时，该消息所在轮次以 `forked` 原因收口，你的下一条消息开启新轮次。
+- 模型的推理强度不属于 fork 前缀：Host 只用 provider/model 创建子会话，分支的首次请求可能使用适配器默认强度。若需要，可在分支里重新选择模型/推理强度。
+
+## 限制
+
+- 仅在 Chat 对话视图内生效（轨迹等其他视图、侧栏、输入框不响应）。
+- 在符合条件的消息行上，右键会打开本插件的菜单，替换浏览器原生菜单；链接、按钮、输入框、可编辑区域和图片保留它们自己的菜单。
+- 仅支持鼠标/触控板右键；键盘用户仍可使用 DSH 轮次末尾内置的分支按钮。
+- 子智能体会话（例如右侧栏里打开的子代理对话）不支持分支。
+- 浏览器半侧通过 Chat 现有的 DOM 锚点（`data-conversation-session`、`data-chat-flow`、`data-chat-node-key`）定位被点击的行，并从公开的 Chat 快照读取该行的持久事件序号。未来 DSH 若重命名这些锚点，需要调整 [`client.js`](client.js) 中的选择器常量。
+
+## 实现方式
+
+- **Host 半侧**（[`index.js`](index.js)）刻意留空：创建分支复用 Session Controller 现有远程接口。
+- **浏览器半侧**（[`client.js`](client.js)）是无需构建的 classic script，通过 `window.__ModuleLoader__.load({ id, factory })` 加载。它监听消息行上的 `contextmenu`，向 DSH 共享上下文菜单（`ctx.contextMenus`）注册一个私有的 `chatBranch` 目标族，通过 `ctx.locale` 提供中英文案，用 `ctx.sessions.fork({ sessionId, atSeq, increaseTitle: true })` 创建分支，并调用 `ctx.uiWorkspace.openSession(childId)` 打开子会话。
+- 失败反馈已本地化：源会话需要格式升级、剪切点不可用、无权限、工作区挂载失败、创建后打开失败；创建成功但标题重命名失败时仍会打开已创建的分支。
+
+## 开发
+
+测试需要 Node.js 24+；插件本身无需构建。
+
+```sh
+node --check index.js
+node --check client.js
+node test/plugin.test.cjs
+```
+
+单元测试用假 DOM 与假客户端上下文加载浏览器产物，覆盖右键手势、两种剪切点、菜单动作、fork 参数、导航、权限/禁用状态、失败反馈与监听器清理。
+
+安装前只读校验额外需要本机 DSH 安装（会从打包应用里导入 DSH 自己的 bundle/patch/detail 库）。用 DSH Desktop 的 Electron-as-Node 运行，例如 Windows：
+
+```powershell
+$env:DSH_DESKTOP_NODE_EXECUTABLE = $env:DSH_NODE_EXECUTABLE
+& 'D:\DSH\resources\runtime\bin\node.cmd' scripts\validate-bundle.mjs .
+```
+
+CI 在 Node 24 上运行语法检查与单元测试（[workflow](.github/workflows/ci.yml)）。
+
+## 兼容性
+
+基于 DSH `0.2.2-rc.5` 开发与验证；未声明 `engines.dsh`，便于在相邻版本上试用。浏览器半侧依赖 Chat 现有的 DOM 锚点与公开客户端服务，升级风险见[限制](#限制)。
+
+## 许可证
+
+MIT，见 [LICENSE](LICENSE)。

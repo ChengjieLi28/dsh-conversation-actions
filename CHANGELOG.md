@@ -1,0 +1,13 @@
+# Changelog
+
+## 0.1.0 — 2026-12-06
+
+- Initial release.
+- Right-click a message in the Chat transcript to branch a new Session from that exact point.
+  - **Branch from this message (no reply)**: cut at the clicked user message.
+  - **Branch after this turn (with reply)**: cut at the enclosing completed `turn/end`.
+- New Sessions inherit the exact durable event prefix, working directory, Workspace, and agent preset; titles are incremented and the branch opens immediately.
+- Copy selected text from the same menu, with localized success/failure feedback.
+- Localized disabled states and failure feedback (running turn, missing fork permission, migration-required source, unavailable cut point, Workspace attach failure, post-create navigation failure).
+- Plain-JS browser half (no build step), empty Host half, English and Chinese UI copy, plugin icon and detail page.
+- Unit tests with a fake DOM/Client context and a pre-install bundle validator.

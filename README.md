@@ -1,0 +1,118 @@
+# Session branch
+
+[中文](README.zh.md)
+
+[![CI](https://github.com/ChengjieLi28/dsh-session-branch/actions/workflows/ci.yml/badge.svg)](https://github.com/ChengjieLi28/dsh-session-branch/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+
+Right-click a message in a DeepSeek Harness conversation to branch a new Session from that exact point and continue there — the Codex-style "create chat branch", built as a DSH client plugin. The source Session is left untouched.
+
+![Right-click a message to branch a new Session from that point](docs/preview.svg)
+
+## Features
+
+- **Branch from this message (no reply)** — right-click one of your own user messages. The new Session keeps the history through that message (the message itself is included, its assistant reply is not), then you continue with a new message there.
+- **Branch after this turn (with reply)** — right-click any row of a completed turn (assistant reply, tool card, turn footer). The new Session keeps the whole turn, including the assistant's answer. This is the same branch as DSH's built-in **Branch into a new conversation** button at the end of a completed turn.
+- The branch is an independent ordinary Session: it inherits the exact durable event prefix (history), the working directory, the Workspace, and the agent preset, and its title is incremented (`Title (1)`, `Title (2)`, …). It opens immediately; the source Session keeps running or stays ready as before.
+- Text actions: right-click with a text selection also offers **Copy selected text** with success/failure feedback.
+- Safe by default: only completed turns offer the turn-end cut; subagent conversations are not branchable; the menu follows the current user's fork permission; controls that own their own context menu (links, buttons, inputs, images) keep it.
+
+## Requirements
+
+- DeepSeek Harness Desktop or Web with the standard composition (Chat, context menu, Session Controller, Workspace). Developed and verified against DSH `0.2.2-rc.5`.
+- No build step, no runtime dependencies: the browser half is a plain classic script and the Host half is an empty `apply()`.
+
+## Install
+
+The bundle installs as a local directory or directly from this Git repository; both are linked into the profile, so **keep the checkout in place** — deleting or moving it disables the plugin.
+
+### From GitHub
+
+In the GUI: **Plugins** → **Add plugin** → install a third-party plugin → enter `github:ChengjieLi28/dsh-session-branch`.
+
+Or from a terminal (quit DSH Desktop first):
+
+```powershell
+& 'D:\DSH\resources\runtime\cli\bin\dsh.cmd' plugin --profile desktop add github:ChengjieLi28/dsh-session-branch
+```
+
+Pin a commit for reproducibility with `github:ChengjieLi28/dsh-session-branch#<full-sha>`.
+
+### From a local checkout
+
+GUI: **Plugins** → **Add plugin** → enter the absolute directory path (for example `D:\workspace\dsh-session-branch`).
+
+CLI:
+
+```powershell
+& 'D:\DSH\resources\runtime\cli\bin\dsh.cmd' plugin --profile desktop add 'D:\workspace\dsh-session-branch'
+```
+
+Remove with the matching `plugin ... remove dsh-session-branch`.
+
+### npm
+
+Not published. The unscoped npm name `dsh-session-branch` is owned by an unrelated package, so a registry install is deliberately not offered. Install from GitHub or from a local directory instead; publishing later would use a different package name.
+
+## Usage
+
+1. Find the point in the conversation history you want to branch from.
+2. Right-click it:
+   - your own prompt → **Branch from this message (no reply)** or **Branch after this turn (with reply)**;
+   - assistant reply / tool card / turn footer → **Branch after this turn (with reply)**.
+3. The new Session opens automatically; continue there. The source conversation stays in the sidebar, unchanged.
+
+| Menu action | Cut point | What the branch keeps |
+| --- | --- | --- |
+| Branch from this message (no reply) | The clicked `user/message` event (inclusive) | History through that message; its assistant reply is dropped |
+| Branch after this turn (with reply) | The enclosing `turn/end` event (inclusive) | The whole completed turn |
+
+Notes:
+
+- A running turn only allows the message cut; its turn-end cut is disabled with an explanation.
+- The branch and the source are independent Sessions: DSH records no parent link (this matches ordinary forks in current DSH). The only visible relation is the incremented title.
+- A branch created from a user message ends that message's turn with the `forked` reason and starts a new turn for your next message.
+- Model reasoning effort is not part of the fork prefix: the Host forks with the provider/model selection and the child's first request may use the adapter default effort. Re-select the model/reasoning in the branch if that matters.
+
+## Limitations
+
+- Works inside the Chat view only (Trajectory and other views, the sidebar, and the composer do not respond).
+- The menu replaces the browser's native context menu on eligible message rows; links, buttons, inputs, editable areas, and images keep their own menus.
+- Mouse/trackpad right-click only. Keyboard users can still use DSH's built-in branch button at the end of a completed turn.
+- Subagent conversations (for example a child agent open in the right sidebar) cannot be branched.
+- The browser half locates the clicked row through Chat's existing DOM anchors (`data-conversation-session`, `data-chat-flow`, `data-chat-node-key`) and reads the row's durable sequence from the public Chat snapshot. A future DSH release that renames those anchors may require updating the selector constants in [`client.js`](client.js).
+
+## How it works
+
+- **Host half** ([`index.js`](index.js)) is deliberately empty: branch creation is an existing Session Controller remote.
+- **Browser half** ([`client.js`](client.js)) is a no-build classic script loaded through `window.__ModuleLoader__.load({ id, factory })`. It listens for `contextmenu` on message rows, contributes a private `chatBranch` target to DSH's shared context menu (`ctx.contextMenus`), localizes its copy through `ctx.locale`, forks with `ctx.sessions.fork({ sessionId, atSeq, increaseTitle: true })`, and opens the child with `ctx.uiWorkspace.openSession(childId)`.
+- Failure feedback is localized for migration-required sources, unavailable cut points, missing permissions, workspace attach failures, and post-create navigation failures; a rename failure after creation still opens the created branch.
+
+## Development
+
+Requires Node.js 24+ for the tests. The plugin itself needs no build.
+
+```sh
+node --check index.js
+node --check client.js
+node test/plugin.test.cjs
+```
+
+The unit tests load the browser artifact with a fake DOM and a fake Client context and cover the right-click gesture, both cut points, menu actions, fork parameters, navigation, permission/disabled states, failure feedback, and listener cleanup.
+
+The pre-install validator additionally needs a DSH installation on the same machine (it imports DSH's own bundle/patch/detail libraries from the packaged app). Run it with DSH Desktop's Electron-as-Node executable, for example on Windows:
+
+```powershell
+$env:DSH_DESKTOP_NODE_EXECUTABLE = $env:DSH_NODE_EXECUTABLE
+& 'D:\DSH\resources\runtime\bin\node.cmd' scripts\validate-bundle.mjs .
+```
+
+CI runs the syntax checks and unit tests on Node 24 ([workflow](.github/workflows/ci.yml)).
+
+## Compatibility
+
+Built and verified against DSH `0.2.2-rc.5`; no `engines.dsh` constraint is declared so the bundle can be tried on nearby releases. The browser half depends on Chat's existing DOM anchors and public Client services; see [Limitations](#limitations) for the upgrade risk.
+
+## License
+
+MIT — see [LICENSE](LICENSE).
