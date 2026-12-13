@@ -22,7 +22,7 @@ This is a message-level plugin: it operates on the conversation's own messages t
 
 ## Requirements
 
-- DeepSeek Harness Desktop or Web with the standard composition (Chat, context menu, Session Controller, Workspace). Developed and verified against DSH `0.2.2-rc.5`.
+- DeepSeek Harness Desktop or Web with the standard composition (Chat, context menu, Session Controller, Workspace). Requires DSH `0.3.0-rc.1` or newer in the 0.3 line (`engines.dsh: ^0.3.0-rc.1`); developed and verified against DSH `0.3.0-rc.1`. DSH 0.2.x users can install the 0.2.1 release.
 - No build step, no runtime dependencies: the browser half is a plain classic script and the Host half is an empty `apply()`.
 
 ## Install
@@ -85,6 +85,10 @@ Remove with the matching `plugin ... remove dsh-conversation-actions`.
 ### Upgrading from 0.1.0
 
 Version 0.1.0 was distributed from this repository under the name `dsh-session-branch`. The rename changes the plugin identity in the profile: remove the old package first (`plugin ... remove dsh-session-branch`), then install `dsh-conversation-actions` as above.
+
+### Upgrading from 0.2.x
+
+0.3.0 declares the DSH 0.3 runtime range and changes no plugin behavior. A linked local checkout picks it up on the next DSH restart; a GitHub or tarball install should be reinstalled at 0.3.0. Older DSH releases keep working with the 0.2.1 release, which the plugin index still lists.
 
 ### npm
 
@@ -150,15 +154,15 @@ CI runs the syntax checks and unit tests on Node 24 ([workflow](.github/workflow
 Update `version` in `package.json` and the top section of `CHANGELOG.md`, commit, then push a matching tag:
 
 ```sh
-git tag v0.2.1
-git push origin v0.2.1
+git tag v0.3.1
+git push origin v0.3.1
 ```
 
 The [Release workflow](.github/workflows/release.yml) verifies that the tag matches `package.json`, runs the tests, packs `dsh-conversation-actions-<version>.tgz`, writes `SHA256SUMS.txt`, and publishes the GitHub Release with both files. It then adds the new commit-pinned version to [`index.json`](index.json) on `main` and purges the jsDelivr cache, so Discover lists the release shortly after publishing. No npm account is involved.
 
 ## Compatibility
 
-Built and verified against DSH `0.2.2-rc.5`; no `engines.dsh` constraint is declared so the bundle can be tried on nearby releases. The browser half depends on Chat's existing DOM anchors and public Client services; see [Limitations](#limitations) for the upgrade risk.
+Built and verified against DSH `0.3.0-rc.1` and declares `engines.dsh: ^0.3.0-rc.1`, so DSH refuses the bundle outside the 0.3 line instead of loading it blindly. The 0.2.3/0.3.0 upgrade guides do not change the surfaces this plugin uses: the Chat DOM anchors (`data-conversation-session`, `data-chat-flow`, `data-chat-node-key`), the context-menu service, `session.fork`, the locale service, and the Conversation/Chat snapshots are unchanged, so DSH 0.3 needs no plugin code change beyond this requirement. The browser half still depends on those Chat DOM anchors and public Client services; see [Limitations](#limitations) for the upgrade risk.
 
 ## License
 

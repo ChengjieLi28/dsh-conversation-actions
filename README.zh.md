@@ -22,7 +22,7 @@
 
 ## 要求
 
-- 带标准组合的 DSH Desktop 或 Web（Chat、上下文菜单、Session Controller、Workspace）。开发与验证基于 DSH `0.2.2-rc.5`。
+- 带标准组合的 DSH Desktop 或 Web（Chat、上下文菜单、Session Controller、Workspace）。要求 DSH 0.3 系列 `0.3.0-rc.1` 或更高（`engines.dsh: ^0.3.0-rc.1`），开发与验证基于 DSH `0.3.0-rc.1`；DSH 0.2.x 用户可安装 0.2.1 版本。
 - 无需构建、无运行时依赖：浏览器半侧是普通 classic script，Host 半侧是空 `apply()`。
 
 ## 安装
@@ -85,6 +85,10 @@ DSH 的 **Discover** 页签用于浏览插件索引。本项目发布了一个 D
 ### 从 0.1.0 升级
 
 0.1.0 在本仓库里以 `dsh-session-branch` 为包名分发。改名会改变 profile 中的插件身份：先移除旧包（`plugin ... remove dsh-session-branch`），再按上面的方式安装 `dsh-conversation-actions`。
+
+### 从 0.2.x 升级
+
+0.3.0 声明 DSH 0.3 的运行时范围，插件行为不变。本地目录（link）安装会在 DSH 下次重启时生效；Git 仓库或 tarball 安装请重新安装 0.3.0。旧版 DSH 继续使用 0.2.1 版本（插件索引里仍然保留）。
 
 ### npm
 
@@ -150,15 +154,15 @@ CI 在 Node 24 上运行语法检查与单元测试（[workflow](.github/workflo
 更新 `package.json` 的 `version` 与 `CHANGELOG.md` 顶部，提交后推一个匹配的 tag：
 
 ```sh
-git tag v0.2.1
-git push origin v0.2.1
+git tag v0.3.1
+git push origin v0.3.1
 ```
 
 [Release workflow](.github/workflows/release.yml) 会校验 tag 与 `package.json` 一致、运行测试、打包 `dsh-conversation-actions-<版本>.tgz`、生成 `SHA256SUMS.txt`，并把两个文件发布到 GitHub Release；随后会把新版本（固定 commit）写入 `main` 分支的 [`index.json`](index.json)，并刷新 jsDelivr 缓存，因此 Discover 会在发布后不久列出该版本。全程不需要 npm 账号。
 
 ## 兼容性
 
-基于 DSH `0.2.2-rc.5` 开发与验证；未声明 `engines.dsh`，便于在相邻版本上试用。浏览器半侧依赖 Chat 现有的 DOM 锚点与公开客户端服务，升级风险见[限制](#限制)。
+基于 DSH `0.3.0-rc.1` 开发与验证，并声明 `engines.dsh: ^0.3.0-rc.1`：DSH 会在 0.3 系列之外的版本拒绝加载，而不是盲目运行。0.2.3/0.3.0 的升级指南没有改动本插件使用的表面：Chat 的 DOM 锚点（`data-conversation-session`、`data-chat-flow`、`data-chat-node-key`）、上下文菜单服务、`session.fork`、locale 服务、Conversation/Chat 快照均未变化，因此 DSH 0.3 除这条版本要求外不需要改插件代码。浏览器半侧仍依赖这些 Chat DOM 锚点与公开客户端服务，升级风险见[限制](#限制)。
 
 ## 许可证
 

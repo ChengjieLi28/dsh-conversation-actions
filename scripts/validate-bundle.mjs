@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Read-only pre-install validator for a local DSH plugin bundle (DSH 0.2.2-rc.5).
+ * Read-only pre-install validator for a local DSH plugin bundle (DSH 0.3.0-rc.1).
  * It checks the package manifest, bundle patch, compatibility, display metadata,
  * detail document, icon, and the plain-JS Client artifact WITHOUT installing,
  * using only the DSH libraries shipped inside DSH Desktop's app.asar.

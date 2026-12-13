@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.3.0 — 2026-12-13
+
+- DSH 0.3 support: verified against DSH `0.3.0-rc.1`. The client module loader (`window.__ModuleLoader__.load`), the context-menu service (`register`/`open`/`notify`), the `session.fork` remote and its `atSeq`/`increaseTitle` options, the locale service, the Conversation/Chat snapshots, and the Chat DOM anchors used for hit-testing (`data-conversation-session`, `data-chat-flow`, `data-chat-node-key`) are unchanged by the 0.2.3/0.3.0 upgrade guides, so no plugin behavior change was needed. The new slot item/factory/hoc DOM roots do not affect attribute-based `closest()` lookups.
+- Declared `engines.dsh: ^0.3.0-rc.1` so DSH checks the runtime range; plugin-index versions now carry the same requirement. DSH 0.2.x users can continue with the 0.2.1 release.
+- Updated the README requirements and compatibility notes and the marketplace-index generator.
+
 ## 0.2.1 — 2026-12-06
 
 - Added a DSH plugin market index ([`index.json`](index.json), format 1) so the plugin can be discovered and installed from the **Plugins → Discover** tab after adding the index URL.

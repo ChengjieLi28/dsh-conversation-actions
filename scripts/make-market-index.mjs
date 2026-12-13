@@ -7,7 +7,7 @@
  * entry installs exactly the released tree without an npm registry.
  *
  * Usage:
- *   node scripts/make-market-index.mjs --version 0.2.1 --commit <40-hex-sha> [--timestamp <unix-seconds>]
+ *   node scripts/make-market-index.mjs --version 0.3.1 --commit <40-hex-sha> [--timestamp <unix-seconds>]
  *
  * Defaults: `--version` from package.json, `--commit` from `git rev-parse HEAD`,
  * `--timestamp` from the current time. The file is written to `index.json` beside
@@ -80,6 +80,7 @@ versions.push({
   version,
   publishTimestamp: timestamp,
   source: { type: 'git', url: repositoryUrl, commit },
+  ...pkg.engines?.dsh === undefined ? {} : { engines: { dsh: pkg.engines.dsh } },
 })
 versions.sort((left, right) => compareVersions(left.version, right.version))
 
