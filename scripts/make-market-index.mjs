@@ -7,7 +7,7 @@
  * entry installs exactly the released tree without an npm registry.
  *
  * Usage:
- *   node scripts/make-market-index.mjs --version 0.3.1 --commit <40-hex-sha> [--timestamp <unix-seconds>]
+ *   node scripts/make-market-index.mjs --version <version> --commit <40-hex-sha> [--timestamp <unix-seconds>]
  *
  * Defaults: `--version` from package.json, `--commit` from `git rev-parse HEAD`,
  * `--timestamp` from the current time. The file is written to `index.json` beside
@@ -64,7 +64,8 @@ const pkg = readJson(join(root, 'package.json'))
 const en = readJson(join(root, 'locale', 'en.json'))
 const zh = readJson(join(root, 'locale', 'zh.json'))
 const version = option('version', pkg.version)
-const commit = option('commit', execFileSync('git', ['rev-parse', 'HEAD'], { cwd: root, encoding: 'utf8' }).trim())
+const commit = option('commit', undefined)
+  ?? execFileSync('git', ['rev-parse', 'HEAD'], { cwd: root, encoding: 'utf8' }).trim()
 const timestamp = Number(option('timestamp', String(Math.floor(Date.now() / 1000))))
 
 if (!/^\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?$/.test(version)) throw new Error(`invalid version ${version}`)

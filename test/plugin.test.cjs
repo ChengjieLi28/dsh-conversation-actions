@@ -512,6 +512,29 @@ test('a post-create rename failure still opens the created child', async () => {
   assert.deepEqual(harness.recorded.notified, [{ text: '分支已创建，但标题重命名失败', success: false }])
 })
 
+test('a workspace attach failure after creation reports the workspace notice and opens the child', async () => {
+  const harness = createHarness()
+  harness.loadPlugin()
+  harness.setNodes({ '9:input-message-a1': chatNode('user', { seq: 42 }) })
+  harness.recorded.forkImpl = (options) => {
+    options.onCreated('child-published')
+    return Promise.reject(Object.assign(
+      new Error('session fork failed: session/workspace-attach-failed: workspace refused'),
+      { rpcError: { code: 'session/workspace-attach-failed', message: 'workspace refused' } },
+    ))
+  }
+  const actions = harness.contribution().resolve(
+    { sessionId: 'sess-1', rowKey: '9:input-message-a1', selection: '' },
+    new AbortController().signal,
+  )
+  await actions[0].run()
+  assert.deepEqual(harness.recorded.openedSessions, ['child-published'])
+  assert.deepEqual(harness.recorded.notified, [{
+    text: '分支已创建，但未能挂载到工作区；它可能稍后出现在侧栏中，请在那里查找',
+    success: false,
+  }])
+})
+
 test('a navigation failure after the fork is reported as such', async () => {
   const harness = createHarness()
   harness.loadPlugin()

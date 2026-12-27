@@ -15,14 +15,14 @@ This is a message-level plugin: it operates on the conversation's own messages t
 ## Features
 
 - **Branch from this message (no reply)** — right-click one of your own user messages. The new Session keeps the history through that message (the message itself is included, its assistant reply is not), then you continue with a new message there.
-- **Branch after this turn (with reply)** — right-click any row of a completed turn (assistant reply, tool card, turn footer). The new Session keeps the whole turn, including the assistant's answer. This is the same branch as DSH's built-in **Branch into a new conversation** button at the end of a completed turn.
+- **Branch after this turn (with reply)** — right-click any row of a completed turn (assistant reply, tool card, turn footer). The new Session keeps the whole turn, including the assistant's answer. It keeps the same durable prefix and incremented title as DSH's built-in **Branch into a new conversation** button at the end of a completed turn; this plugin opens the new Session directly instead of moving it above the source in the sidebar.
 - The branch is an independent ordinary Session: it inherits the exact durable event prefix (history), the working directory, the Workspace, and the agent preset, and its title is incremented (`Title (1)`, `Title (2)`, …). It opens immediately; the source Session keeps running or stays ready as before.
 - Text actions: right-click with a text selection also offers **Copy selected text** with success/failure feedback.
 - Safe by default: only completed turns offer the turn-end cut; subagent conversations are not branchable; the menu follows the current user's fork permission; controls that own their own context menu (links, buttons, inputs, images) keep it.
 
 ## Requirements
 
-- DeepSeek Harness Desktop or Web with the standard composition (Chat, context menu, Session Controller, Workspace). Requires DSH `0.3.0-rc.1` or newer in the 0.3 line (`engines.dsh: ^0.3.0-rc.1`); developed and verified against DSH `0.3.0-rc.1`. DSH 0.2.x users can install the 0.2.1 release.
+- DeepSeek Harness Desktop or Web with the standard composition (Chat, context menu, Session Controller, Workspace). Requires DSH `0.4.0-rc.1` or newer in the 0.4 line (`engines.dsh: ^0.4.0-rc.1`); checked against DSH `0.4.0-rc.1` with its bundle validator, unit tests, and a 0.4 source/upgrade-guide audit. DSH 0.3.x users can install the 0.3.0 release; DSH 0.2.x users can install the 0.2.1 release.
 - No build step, no runtime dependencies: the browser half is a plain classic script and the Host half is an empty `apply()`.
 
 ## Install
@@ -86,9 +86,9 @@ Remove with the matching `plugin ... remove dsh-conversation-actions`.
 
 Version 0.1.0 was distributed from this repository under the name `dsh-session-branch`. The rename changes the plugin identity in the profile: remove the old package first (`plugin ... remove dsh-session-branch`), then install `dsh-conversation-actions` as above.
 
-### Upgrading from 0.2.x
+### Upgrading from 0.3.x
 
-0.3.0 declares the DSH 0.3 runtime range and changes no plugin behavior. A linked local checkout picks it up on the next DSH restart; a GitHub or tarball install should be reinstalled at 0.3.0. Older DSH releases keep working with the 0.2.1 release, which the plugin index still lists.
+0.4.0 declares the DSH 0.4 runtime range and fixes the localized notice for a Workspace-attach failure after branch creation. A linked local checkout picks it up on the next DSH restart; a GitHub or tarball install should be reinstalled at 0.4.0. DSH 0.3.x keeps working with the 0.3.0 release and DSH 0.2.x with 0.2.1; the plugin index still lists both.
 
 ### npm
 
@@ -151,18 +151,19 @@ CI runs the syntax checks and unit tests on Node 24 ([workflow](.github/workflow
 
 ### Releasing
 
-Update `version` in `package.json` and the top section of `CHANGELOG.md`, commit, then push a matching tag:
+Update `version` in `package.json` and the top section of `CHANGELOG.md`, commit and push `main`, then push a matching tag (the tag must be `v` plus that exact version, for example `v0.4.0`):
 
 ```sh
-git tag v0.3.1
-git push origin v0.3.1
+git push origin main
+git tag v<version>
+git push origin v<version>
 ```
 
-The [Release workflow](.github/workflows/release.yml) verifies that the tag matches `package.json`, runs the tests, packs `dsh-conversation-actions-<version>.tgz`, writes `SHA256SUMS.txt`, and publishes the GitHub Release with both files. It then adds the new commit-pinned version to [`index.json`](index.json) on `main` and purges the jsDelivr cache, so Discover lists the release shortly after publishing. No npm account is involved.
+The [Release workflow](.github/workflows/release.yml) verifies that the tag matches `package.json`, runs the tests, packs `dsh-conversation-actions-<version>.tgz`, writes `SHA256SUMS.txt`, and publishes the GitHub Release with both files. It then adds the new commit-pinned version to [`index.json`](index.json) on `main` (reading `engines.dsh` and the plugin copy from the tagged commit) and purges the jsDelivr cache, so Discover lists the release shortly after publishing. No npm account is involved.
 
 ## Compatibility
 
-Built and verified against DSH `0.3.0-rc.1` and declares `engines.dsh: ^0.3.0-rc.1`, so DSH refuses the bundle outside the 0.3 line instead of loading it blindly. The 0.2.3/0.3.0 upgrade guides do not change the surfaces this plugin uses: the Chat DOM anchors (`data-conversation-session`, `data-chat-flow`, `data-chat-node-key`), the context-menu service, `session.fork`, the locale service, and the Conversation/Chat snapshots are unchanged, so DSH 0.3 needs no plugin code change beyond this requirement. The browser half still depends on those Chat DOM anchors and public Client services; see [Limitations](#limitations) for the upgrade risk.
+Targets DSH `0.4.0-rc.1` and declares `engines.dsh: ^0.4.0-rc.1`, so DSH refuses the bundle outside the 0.4 line instead of loading it blindly. DSH `0.4.0-rc.1`'s bundle validator accepts the package, the unit tests pass, and the 0.3.0-rc.1 → 0.4.0-rc.1 upgrade guides and 0.4 sources were audited. The guides do not change the surfaces this plugin uses: the Chat DOM anchors (`data-conversation-session`, `data-chat-flow`, `data-chat-node-key`), the context-menu service, the Client `ctx.sessions.fork` options this plugin sends (`sessionId`, `atSeq`, `increaseTitle`, `onCreated`; the `session.fork` Remote itself accepts `sessionId`, `atSeq`, and optional `allowMigration`), the locale service, `uiWorkspace.openSession`, `remoteAccess.source`, and the Conversation/Chat snapshots are unchanged. `ChatSnapshot.legacy` was removed but this plugin never used it; `session.fork` lost its `origin` option but this plugin never sent it; the new "stored events only" fork cut is what the built-in Chat branch action uses too (the plugin surfaces `session/fork-unavailable` as a localized notice). DSH 0.4 therefore needs no further compatibility change beyond the manifest range; the Workspace-attach notice fix aligns failure feedback with the 0.4 Client wrapper behavior. Live browser/fork verification still requires restarting DSH onto 0.4.0-rc.1 (a linked bundle loads at startup), so run a quick right-click branch smoke test after restarting; the browser half still depends on those Chat DOM anchors and public Client services — see [Limitations](#limitations) for the upgrade risk.
 
 ## License
 

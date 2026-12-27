@@ -193,15 +193,24 @@ window.__ModuleLoader__.load({
     }
 
     /**
+     * Read the Remote failure code from a thrown fork error.
+     * @param error - Rejection from the fork remote.
+     * @returns Remote failure code, or undefined for an unstructured error.
+     */
+    function errorCode(error) {
+      const rpc = error !== null && typeof error === 'object' ? error.rpcError : undefined
+      return (rpc !== null && typeof rpc === 'object' ? stringOf(rpc.code) : undefined)
+        ?? (error !== null && typeof error === 'object' ? stringOf(error.code) : undefined)
+    }
+
+    /**
      * Describe a fork failure in the active locale.
      * @param t - Locale translator.
      * @param error - Rejection from the fork remote.
      * @returns Localized failure copy.
      */
     function forkFailureText(t, error) {
-      const rpc = error !== null && typeof error === 'object' ? error.rpcError : undefined
-      const code = (rpc !== null && typeof rpc === 'object' ? stringOf(rpc.code) : undefined)
-        ?? (error !== null && typeof error === 'object' ? stringOf(error.code) : undefined)
+      const code = errorCode(error)
       if (code === 'session/migration-required') return t('notice.forkMigration')
       if (code === 'session/fork-unavailable') return t('notice.forkUnavailable')
       if (code === 'session/not-found') return t('notice.sourceGone')
@@ -269,10 +278,17 @@ window.__ModuleLoader__.load({
         .catch((error) => {
           // `increaseTitle` renames after the child exists; a rename failure
           // still leaves a usable branch, so navigate to the created child.
+          // DSH also calls `onCreated` before rejecting with
+          // `session/workspace-attach-failed`; report that specific notice.
           if (childId !== undefined) {
             const rename = typeof error?.message === 'string'
               && error.message.startsWith('fork child rename failed')
-            ctx.contextMenus.notify(t(rename ? 'notice.renameFailed' : 'notice.forkFailed'), false)
+            const notice = rename
+              ? 'notice.renameFailed'
+              : errorCode(error) === 'session/workspace-attach-failed'
+                ? 'notice.workspaceFailed'
+                : 'notice.forkFailed'
+            ctx.contextMenus.notify(t(notice), false)
             openChild(ctx, t, childId)
             return
           }

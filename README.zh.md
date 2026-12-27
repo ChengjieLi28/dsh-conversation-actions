@@ -15,14 +15,14 @@
 ## 功能
 
 - **从此消息分支（不含它的回答）**：右键你自己发的一条用户消息。新会话保留到这条消息为止的历史（含这条消息，不含它的助手回答），之后你可以在新会话里继续输入新消息。
-- **在此轮结束后分支（含整轮回答）**：右键某轮对话里的任意消息（助手回复、工具卡片、轮次末尾）。新会话保留整轮对话（含助手的完整回答）。效果与 DSH 轮次末尾内置的「在新对话中分支」按钮相同。
+- **在此轮结束后分支（含整轮回答）**：右键某轮对话里的任意消息（助手回复、工具卡片、轮次末尾）。新会话保留整轮对话（含助手的完整回答）。保留的持久前缀与递增标题与 DSH 轮次末尾内置的「在新对话中分支」按钮一致；本插件直接打开新会话，不调整它在侧栏中的位置。
 - 分支是一个独立的普通会话：精确继承持久事件前缀（历史）、工作目录、工作区与智能体预设；标题自动递增（`标题 (1)`、`标题 (2)`……）；创建后立即打开。源会话照常保留/继续运行。
 - 文本操作：选中文字后右键，菜单还会提供「复制选中的文本」，成功/失败都有提示。
 - 安全默认：只有已完成轮次提供轮次末尾剪切；子智能体会话不可分支；菜单遵循当前用户的分支权限；带自己菜单的控件（链接、按钮、输入框、图片）保持原有行为。
 
 ## 要求
 
-- 带标准组合的 DSH Desktop 或 Web（Chat、上下文菜单、Session Controller、Workspace）。要求 DSH 0.3 系列 `0.3.0-rc.1` 或更高（`engines.dsh: ^0.3.0-rc.1`），开发与验证基于 DSH `0.3.0-rc.1`；DSH 0.2.x 用户可安装 0.2.1 版本。
+- 带标准组合的 DSH Desktop 或 Web（Chat、上下文菜单、Session Controller、Workspace）。要求 DSH 0.4 系列 `0.4.0-rc.1` 或更高（`engines.dsh: ^0.4.0-rc.1`）；已用 DSH `0.4.0-rc.1` 的 bundle 校验器、单元测试以及 0.4 源码/升级指南对照核查。DSH 0.3.x 用户可安装 0.3.0 版本，DSH 0.2.x 用户可安装 0.2.1 版本。
 - 无需构建、无运行时依赖：浏览器半侧是普通 classic script，Host 半侧是空 `apply()`。
 
 ## 安装
@@ -86,9 +86,9 @@ DSH 的 **Discover** 页签用于浏览插件索引。本项目发布了一个 D
 
 0.1.0 在本仓库里以 `dsh-session-branch` 为包名分发。改名会改变 profile 中的插件身份：先移除旧包（`plugin ... remove dsh-session-branch`），再按上面的方式安装 `dsh-conversation-actions`。
 
-### 从 0.2.x 升级
+### 从 0.3.x 升级
 
-0.3.0 声明 DSH 0.3 的运行时范围，插件行为不变。本地目录（link）安装会在 DSH 下次重启时生效；Git 仓库或 tarball 安装请重新安装 0.3.0。旧版 DSH 继续使用 0.2.1 版本（插件索引里仍然保留）。
+0.4.0 声明 DSH 0.4 的运行时范围，并修复分支创建后工作区挂载失败时的本地化提示。本地目录（link）安装会在 DSH 下次重启时生效；Git 仓库或 tarball 安装请重新安装 0.4.0。DSH 0.3.x 继续使用 0.3.0 版本，DSH 0.2.x 继续使用 0.2.1 版本（插件索引里仍然保留）。
 
 ### npm
 
@@ -151,18 +151,19 @@ CI 在 Node 24 上运行语法检查与单元测试（[workflow](.github/workflo
 
 ### 发布
 
-更新 `package.json` 的 `version` 与 `CHANGELOG.md` 顶部，提交后推一个匹配的 tag：
+更新 `package.json` 的 `version` 与 `CHANGELOG.md` 顶部，提交并推送 `main`，再推一个匹配的 tag（tag 必须是 `v` 加该确切版本号，例如 `v0.4.0`）：
 
 ```sh
-git tag v0.3.1
-git push origin v0.3.1
+git push origin main
+git tag v<version>
+git push origin v<version>
 ```
 
-[Release workflow](.github/workflows/release.yml) 会校验 tag 与 `package.json` 一致、运行测试、打包 `dsh-conversation-actions-<版本>.tgz`、生成 `SHA256SUMS.txt`，并把两个文件发布到 GitHub Release；随后会把新版本（固定 commit）写入 `main` 分支的 [`index.json`](index.json)，并刷新 jsDelivr 缓存，因此 Discover 会在发布后不久列出该版本。全程不需要 npm 账号。
+[Release workflow](.github/workflows/release.yml) 会校验 tag 与 `package.json` 一致、运行测试、打包 `dsh-conversation-actions-<版本>.tgz`、生成 `SHA256SUMS.txt`，并把两个文件发布到 GitHub Release；随后会把新版本（固定 commit）写入 `main` 分支的 [`index.json`](index.json)（`engines.dsh` 与插件文案取自 tag 指向的提交），并刷新 jsDelivr 缓存，因此 Discover 会在发布后不久列出该版本。全程不需要 npm 账号。
 
 ## 兼容性
 
-基于 DSH `0.3.0-rc.1` 开发与验证，并声明 `engines.dsh: ^0.3.0-rc.1`：DSH 会在 0.3 系列之外的版本拒绝加载，而不是盲目运行。0.2.3/0.3.0 的升级指南没有改动本插件使用的表面：Chat 的 DOM 锚点（`data-conversation-session`、`data-chat-flow`、`data-chat-node-key`）、上下文菜单服务、`session.fork`、locale 服务、Conversation/Chat 快照均未变化，因此 DSH 0.3 除这条版本要求外不需要改插件代码。浏览器半侧仍依赖这些 Chat DOM 锚点与公开客户端服务，升级风险见[限制](#限制)。
+面向 DSH `0.4.0-rc.1` 并声明 `engines.dsh: ^0.4.0-rc.1`：DSH 会在 0.4 系列之外的版本拒绝加载，而不是盲目运行。DSH `0.4.0-rc.1` 的 bundle 校验器接受本包、单元测试通过，并已对照 0.3.0-rc.1 → 0.4.0-rc.1 的升级指南与 0.4 源码。升级指南没有改动本插件使用的表面：Chat 的 DOM 锚点（`data-conversation-session`、`data-chat-flow`、`data-chat-node-key`）、上下文菜单服务、本插件调用的 Client `ctx.sessions.fork` 选项（`sessionId`、`atSeq`、`increaseTitle`、`onCreated`；`session.fork` Remote 自身接受 `sessionId`、`atSeq` 与可选的 `allowMigration`）、locale 服务、`uiWorkspace.openSession`、`remoteAccess.source` 以及 Conversation/Chat 快照均未变化。`ChatSnapshot.legacy` 被移除但本插件从未使用；`session.fork` 去掉了 `origin` 选项但本插件从未发送；新的“只按已存储事件剪切”规则与内置 Chat 分支按钮一致（本插件会把 `session/fork-unavailable` 显示为本地化提示）。因此 DSH 0.4 除版本范围外不需要其他兼容性改动；工作区挂载提示修复只是让失败反馈与 0.4 Client 封装的行为一致。真实的浏览器/分支验证仍需将 DSH 重启到 0.4.0-rc.1 后（本地 link 包在启动时加载）才能完成，建议重启后右键实测一次；浏览器半侧仍依赖这些 Chat DOM 锚点与公开客户端服务，升级风险见[限制](#限制)。
 
 ## 许可证
 

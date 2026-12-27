@@ -49,6 +49,8 @@ jobs:
           cat > release-notes.md <<'EOF'
           Message-level actions for a DeepSeek Harness conversation: right-click a message to branch a new Session from that exact point, and copy selected text.
 
+          @@REQUIREMENT@@
+
           ## Install
 
           **From this release (recommended)**: download the tarball below, verify it against `SHA256SUMS.txt`, then install the file:
@@ -69,7 +71,7 @@ jobs:
 
           See the [README](https://github.com/ChengjieLi28/dsh-conversation-actions#readme) for the two branch cuts, usage, and limitations.
           EOF
-          sed -i "s/@@TGZ@@/dsh-conversation-actions-${VERSION}.tgz/" release-notes.md
+          node -e 'const fs=require("node:fs");const range=require("./package.json").engines?.dsh;const file="release-notes.md";const note=range===undefined?"":`Requires DSH \`${range}\` (\`engines.dsh\`). Older DSH lines can install the matching earlier release from the plugin index.`;fs.writeFileSync(file,fs.readFileSync(file,"utf8").replace("@@REQUIREMENT@@",note).replace("@@TGZ@@","dsh-conversation-actions-"+process.env.VERSION+".tgz"))'
           if gh release view "${GITHUB_REF_NAME}" >/dev/null 2>&1; then
             gh release upload "${GITHUB_REF_NAME}" "$tgz" SHA256SUMS.txt --clobber
             gh release edit "${GITHUB_REF_NAME}" --notes-file release-notes.md
@@ -89,7 +91,11 @@ jobs:
           git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git fetch --depth=1 origin main
           git checkout -f -B main FETCH_HEAD
+          # Read the new version's manifest and copy from the tagged release tree:
+          # a main that lags the tag must not stamp stale engines.dsh into the index.
+          git checkout "$GITHUB_SHA" -- package.json locale/en.json locale/zh.json
           node scripts/make-market-index.mjs --version "$VERSION" --commit "$GITHUB_SHA" --timestamp "$(date +%s)"
+          git checkout HEAD -- package.json locale/en.json locale/zh.json
           if git diff --quiet -- index.json; then
             echo "index.json already lists v${VERSION}"
           else
